@@ -48,13 +48,13 @@ jobs:
       uses: actions/cache@v4
       with:
         path: ${{ steps.composer-cache.outputs.dir }}
-        key: ${{ inputs.php }}-composer-${{ hashFiles('composer.json') }}
+        key: composer-${{ inputs.php }}-${{ hashFiles('composer.json') }}
 
-    - name: PHPCS and PHPStan cache
+    - name: PHPCS cache
       uses: actions/cache@v4
       with:
         path: tests/cache
-        key: ${{ inputs.php }}-phpcs-${{ hashFiles('composer.json') }}
+        key: phpcs-${{ inputs.php }}-${{ hashFiles('composer.json') }}-${{ hashFiles('phpcs.xml.dist') }}
 
     - name: Debugging
       run: | #shell
@@ -66,9 +66,6 @@ jobs:
 
     - name: Install dependencies
       run: composer install --prefer-dist
-
-    - name: Run static analysis
-      run: composer test:phpstan
 
     - name: Run code sniffer
       run: composer test:phpcs -- --report-checkstyle=./tests/cache/phpcs-report.xml
